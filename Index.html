@@ -2,504 +2,744 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PUYO SLINKY DESSERT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<title>PUYO SLINKY DESSERT</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff9f5;
-            color: #49333a;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 
-        /* HEADER */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: white;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px #00000010;
-        }
+<style>
+:root {
+    --ink: #49333a;
+    --forest: #a84e70;
+    --mint: #fff5f2;
+    --saffron: #f4b7ca;
+    --line: #ead4dc;
+    --white: #fff;
+}
 
-        header h2 {
-            color: #e8799c;
-            font-size: 28px;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        nav a {
-            text-decoration: none;
-            color: #49333a;
-            margin-left: 20px;
-            transition: .3s;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        nav a:hover {
-            color: #e8799c;
-        }
+body {
+    font-family: 'Figtree', sans-serif;
+    background: var(--mint);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 1.02rem;
+}
 
-        /* HERO */
-        .hero {
-            min-height: 500px;
-            background: linear-gradient(120deg, #f8dce6, #ffece2);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 70px 10%;
-        }
+h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
 
-        .hero h1 {
-            font-size: 50px;
-            margin-bottom: 20px;
-            color: #a84e70;
-        }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--saffron);
+    outline-offset: 2px;
+}
 
-        .hero p {
-            margin-bottom: 25px;
-            font-size: 17px;
-        }
+/* HEADER */
 
-        .btn {
-            display: inline-block;
-            width: fit-content;
-            background: #e8799c;
-            color: white;
-            padding: 14px 28px;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: .3s;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--mint);
+    border-bottom: 1px solid var(--line);
+}
 
-        .btn:hover {
-            background: #a84e70;
-            transform: translateY(-3px);
-        }
+.bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+}
 
-        /* SECTION */
-        section:not(.hero) {
-            padding: 80px 8%;
-            text-align: center;
-        }
+.logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--forest);
+    text-decoration: none;
+}
 
-        section h2 {
-            margin-bottom: 25px;
-            color: #c45d83;
-            font-size: 32px;
-        }
+.logo span {
+    color: var(--ink);
+}
 
-        /* ABOUT */
-        #about {
-            background: white;
-        }
+.menu-btn {
+    background: var(--forest);
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font: 600 .9rem 'Figtree', sans-serif;
+    cursor: pointer;
+}
 
-        #about p {
-            max-width: 750px;
-            margin: auto;
-            line-height: 2;
-            color: #725d64;
-        }
+nav {
+    display: none;
+    flex-direction: column;
+    padding: 4px 20px 16px;
+}
 
-        /* PRODUCTS */
-        .products {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
+nav.open {
+    display: flex;
+}
 
-        .card {
-            background: white;
-            padding: 35px 20px;
-            width: 250px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px #00000010;
-            transition: .3s;
-        }
+nav a {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+}
 
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 25px #e8799c30;
-        }
+/* HERO */
 
-        .card h3 {
-            color: #49333a;
-            margin-bottom: 12px;
-        }
+.hero {
+    padding: 65px 20px 75px;
+    background: linear-gradient(130deg, #a84e70, #d783a0);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
 
-        .card p {
-            color: #e8799c;
-            font-weight: bold;
-            font-size: 18px;
-        }
+.hero h1 {
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    font-weight: 800;
+    max-width: 14ch;
+}
 
-        /* GALLERY */
-        #gallery {
-            background: #fff0f4;
-        }
+.hero p {
+    margin: 20px 0 32px;
+    max-width: 34ch;
+    color: #ffe9f0;
+}
 
-        .gallery-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
+.btn {
+    display: inline-block;
+    background: var(--saffron);
+    color: var(--ink);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    transition: .3s;
+}
 
-        .gallery-container img {
-            width: 250px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 15px;
-            transition: .3s;
-        }
+.btn:hover {
+    transform: translateY(-4px);
+    background: white;
+}
 
-        .gallery-container img:hover {
-            transform: scale(1.05);
-        }
+.shape {
+    position: absolute;
+    right: -50px;
+    bottom: -50px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--saffron);
+    opacity: .9;
+}
 
-        /* CONTACT */
-        #contact {
-            background: white;
-        }
+.shape.s2 {
+    right: 90px;
+    bottom: -90px;
+    width: 110px;
+    height: 110px;
+    background: #e9a3ba;
+}
 
-        form {
-            max-width: 500px;
-            margin: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+/* SECTION */
 
-        input, textarea {
-            padding: 15px;
-            border: 1px solid #e7c5d1;
-            border-radius: 10px;
-            font-size: 15px;
-            font-family: Arial;
-            outline: none;
-        }
+section {
+    padding: 65px 20px;
+}
 
-        input:focus, textarea:focus {
-            border-color: #e8799c;
-        }
+h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--forest);
+}
 
-        textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
+/* ABOUT */
 
-        button {
-            padding: 15px;
-            background: #e8799c;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: .3s;
-        }
+.about p {
+    max-width: 55ch;
+    color: #725d64;
+}
 
-        button:hover {
-            background: #a84e70;
-        }
+/* FEATURES */
 
-        #status {
-            margin-top: 20px;
-            font-weight: bold;
-        }
+.service {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+}
 
-        /* FOOTER */
-        footer {
-            background: #49333a;
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
+.service:last-child {
+    border-bottom: 1px solid var(--line);
+}
 
-        footer p {
-            font-size: 14px;
-        }
+.service h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--forest);
+}
 
-        /* ANIMATION */
-        .hero h1, .hero p, .hero .btn {
-            animation: muncul 1s ease;
-        }
+.service p {
+    color: #725d64;
+}
 
-        @keyframes muncul {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+/* PRODUCTS */
 
-        /* RESPONSIVE */
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+.work {
+    background: var(--white);
+}
 
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px;
-            }
+.scroller {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin: 24px -20px 0;
+    padding: 0 20px 12px;
+    scroll-snap-type: x mandatory;
+}
 
-            nav a {
-                margin: 0;
-                font-size: 12px;
-            }
+.item {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    background: var(--mint);
+    border-radius: 6px 28px 6px 28px;
+    padding: 14px;
+}
 
-            .hero {
-                min-height: 400px;
-            }
+.item img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 4px 20px 4px 20px;
+    margin-bottom: 12px;
+    background: var(--line);
+}
 
-            .hero h1 {
-                font-size: 35px;
-            }
+.item h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--forest);
+}
 
-            .hero p {
-                font-size: 14px;
-            }
+.item p {
+    font-size: .95rem;
+    color: #725d64;
+}
 
-            section:not(.hero) {
-                padding: 60px 6%;
-            }
+.price {
+    display: block;
+    color: var(--forest);
+    font-weight: 800;
+    margin-top: 8px;
+}
 
-            section h2 {
-                font-size: 27px;
-            }
+/* GALLERY */
 
-            .card {
-                width: 100%;
-                max-width: 350px;
-            }
+.gallery {
+    background: #fce8ef;
+}
 
-            .gallery-container img {
-                width: 100%;
-                max-width: 350px;
-            }
-        }
-    </style>
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--forest);
+    color: white;
+}
+
+.contact h2 {
+    color: white;
+}
+
+.contact p {
+    color: #ffe9f0;
+}
+
+form {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+    max-width: 520px;
+}
+
+label {
+    font-weight: 600;
+    font-size: .92rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    background: white;
+    color: var(--ink);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+form button {
+    background: var(--saffron);
+    color: var(--ink);
+    padding: 14px;
+    border: 0;
+    border-radius: 999px;
+    font: 700 1rem 'Figtree', sans-serif;
+    cursor: pointer;
+}
+
+#status {
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--saffron);
+    min-height: 1.5em;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 22px 20px;
+    font-size: .9rem;
+    background: var(--ink);
+    color: #f3dce5;
+}
+
+/* ANIMATION */
+
+.hero h1, .hero p, .hero .btn {
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media (min-width: 760px) {
+    .item {
+        flex-basis: 340px;
+    }
+
+    .menu-btn {
+        display: none;
+    }
+
+    .bar {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: row;
+        gap: 22px;
+        padding: 0;
+    }
+
+    nav a {
+        border: 0;
+        padding: 0;
+    }
+
+    .hero, section {
+        padding-left: max(20px, calc((100% - 1000px)/2));
+        padding-right: max(20px, calc((100% - 1000px)/2));
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <h2>PUYO.</h2>
+<!-- HEADER -->
 
-        <nav>
+<header>
+    <div class="bar">
+
+        <a href="#home" class="logo">
+            PUYO<span>.</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰ Menu
+        </button>
+
+        <nav id="navMenu">
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#features">Why Puyo</a>
             <a href="#products">Products</a>
             <a href="#gallery">Gallery</a>
             <a href="#contact">Contact</a>
         </nav>
-    </header>
 
-    <!-- HOME -->
-    <section id="home" class="hero">
-        <h1>Sweet Moments,<br>Better Feelings.</h1>
+    </div>
+</header>
 
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <h1>Sweet Moments,<br>Better Feelings.</h1>
+
+    <p>
+        Discover the happiness in every dessert.
+        Enjoy the soft texture and delicious taste
+        of PUYO Slinky Dessert.
+    </p>
+
+    <a href="#products" class="btn">
+        Explore Our Products
+    </a>
+
+    <div class="shape"></div>
+    <div class="shape s2"></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2>About PUYO</h2>
+
+    <p>
+        PUYO SLINKY DESSERT merupakan brand
+        yang bergerak di bidang makanan dan minuman,
+        khususnya dessert dengan cita rasa lezat,
+        tekstur lembut, serta tampilan yang menarik.
+
+        Kami menghadirkan pengalaman menikmati
+        dessert yang menyenangkan melalui berbagai
+        pilihan rasa untuk menemani setiap momen.
+    </p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+    <h2>Why Choose PUYO?</h2>
+
+    <div class="service">
+        <h3>01. Delicious Taste</h3>
         <p>
-            Discover the happiness in every dessert.
-            Enjoy delicious desserts with a soft and
-            unforgettable taste.
+            Menghadirkan rasa dessert yang lezat
+            dan menyenangkan.
         </p>
+    </div>
 
-        <a href="#products" class="btn">
-            Explore Products
-        </a>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-        <h2>About Us</h2>
-
+    <div class="service">
+        <h3>02. Soft Texture</h3>
         <p>
-            PUYO SLINKY DESSERT merupakan perusahaan
-            yang bergerak di bidang makanan dan minuman,
-            khususnya dessert dengan cita rasa lezat,
-            tekstur lembut dan tampilan menarik.
-
-            Kami menghadirkan berbagai pilihan dessert
-            berkualitas untuk memberikan pengalaman
-            menikmati makanan yang menyenangkan.
+            Tekstur lembut yang memberikan
+            pengalaman berbeda.
         </p>
-    </section>
+    </div>
 
-    <!-- PRODUCTS -->
-    <section id="products">
-        <h2>Our Products</h2>
-
-        <p style="margin-bottom:35px;">
-            Discover our delicious dessert collection.
+    <div class="service">
+        <h3>03. Beautiful Presentation</h3>
+        <p>
+            Tampilan dessert menarik dan cocok
+            untuk berbagai momen.
         </p>
+    </div>
 
-        <div class="products">
+</section>
 
-            <div class="card">
-                <h3>Silky Pudding</h3>
-                <p>Rp15.000</p>
-            </div>
+<!-- PRODUCTS -->
 
-            <div class="card">
-                <h3>Chocolate Dessert</h3>
-                <p>Rp18.000</p>
-            </div>
+<section class="work" id="products">
 
-            <div class="card">
-                <h3>Strawberry Dessert</h3>
-                <p>Rp18.000</p>
-            </div>
+    <h2>Our Products</h2>
+
+    <p>
+        Explore our delicious dessert collection.
+    </p>
+
+    <div class="scroller">
+
+        <div class="item">
+
+            <img
+                src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700"
+                alt="Silky Pudding"
+            >
+
+            <h3>Silky Pudding</h3>
+
+            <p>
+                Dessert lembut dengan rasa yang nikmat.
+            </p>
+
+            <span class="price">Rp15.000</span>
 
         </div>
-    </section>
 
-    <!-- GALLERY -->
-    <section id="gallery">
-        <h2>Our Gallery</h2>
+        <div class="item">
 
-        <p>
-            Explore our delicious dessert collection.
-        </p>
+            <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+                alt="Chocolate Dessert"
+            >
 
-        <div class="gallery-container">
+            <h3>Chocolate Dessert</h3>
 
-            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600"
-            alt="Dessert">
+            <p>
+                Dessert dengan cita rasa cokelat.
+            </p>
 
-            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"
-            alt="Sweet Dessert">
-
-            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
-            alt="Chocolate Cake">
+            <span class="price">Rp18.000</span>
 
         </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-        <h2>Contact Us</h2>
+        <div class="item">
 
-        <p style="margin-bottom:30px;">
-            Have a question? Send us a message!
-        </p>
+            <img
+                src="https://images.unsplash.com/photo- strawberry"
+                alt="Strawberry Dessert"
+            >
 
-        <form id="contactForm">
+            <h3>Strawberry Dessert</h3>
 
+            <p>
+                Dessert dengan rasa strawberry.
+            </p>
+
+            <span class="price">Rp18.000</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+    <h2>Our Gallery</h2>
+
+    <p>
+        A little sweetness in every moment.
+    </p>
+
+    <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Dessert 1">
+
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Dessert 2">
+
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Dessert 3">
+
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Dessert 4">
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>
+        Have a question? Send us a message!
+    </p>
+
+    <form id="contactForm">
+
+        <div>
+            <label for="nama">Nama Lengkap</label>
             <input
                 type="text"
                 id="nama"
-                placeholder="Nama lengkap"
+                placeholder="Masukkan nama"
                 required
             >
+        </div>
 
+        <div>
+            <label for="email">Email</label>
             <input
                 type="email"
                 id="email"
-                placeholder="Email"
+                placeholder="Masukkan email"
                 required
             >
+        </div>
 
+        <div>
+            <label for="pesan">Pesan</label>
             <textarea
                 id="pesan"
-                placeholder="Pesan Anda"
+                placeholder="Tuliskan pesan Anda..."
                 required
             ></textarea>
+        </div>
 
-            <button type="submit">
-                Send Message
-            </button>
+        <button type="submit">
+            Send Message
+        </button>
 
-        </form>
+    </form>
 
-        <p id="status"></p>
-    </section>
+    <p id="status"></p>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 PUYO SLINKY DESSERT</p>
-        <p style="margin-top:8px;">
-            Sweet Moments, Better Feelings.
-        </p>
-    </footer>
+</section>
 
-    <!-- JAVASCRIPT + SUPABASE -->
-    <script type="module">
+<!-- FOOTER -->
 
-        import { createClient } from
-        'https://esm.sh/@supabase/supabase-js@2';
+<footer>
 
-        // SUPABASE CONFIGURATION
-        const SUPABASE_URL = 'sb_publishable_bj0xCJ56iOvDZ7D-WNv_yw_OaW_VNpz';
+    <p>© 2026 PUYO SLINKY DESSERT.</p>
 
-        const SUPABASE_KEY = 'https://vmqkmptfzbpmfgcpjtgp.supabase.co';
+    <p>Sweet Moments, Better Feelings.</p>
 
-        const supabase = createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY
-        );
+</footer>
 
-        // CONTACT FORM
-        const form = document.getElementById('contactForm');
+<!-- JAVASCRIPT -->
 
-        form.addEventListener('submit', async function(e) {
+<script type="module">
 
-            e.preventDefault();
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
 
-            const nama = document.getElementById('nama').value;
-            const email = document.getElementById('email').value;
-            const pesan = document.getElementById('pesan').value;
+// SUPABASE CONFIGURATION
 
-            const status = document.getElementById('status');
+const SUPABASE_URL = 'https://vmqkmptfzbpmfgcpjtgp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_bj0xCJ56iOvDZ7D-WNv_yw_OaW_VNpz';
 
-            status.textContent = 'Mengirim pesan...';
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-            const { error } = await supabase
-                .from('pesan')
-                .insert([
-                    {
-                        nama: nama,
-                        email: email,
-                        pesan: pesan
-                    }
-                ]);
+// MOBILE MENU
 
-            if (error) {
+const menuBtn = document.getElementById('menuBtn');
+const navMenu = document.getElementById('navMenu');
 
-                status.textContent = 'Pesan gagal dikirim.';
+menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+});
 
-                console.error(error);
+navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+    });
+});
 
-            } else {
+// CONTACT FORM
 
-                status.textContent = 'Pesan berhasil dikirim!';
+const form = document.getElementById('contactForm');
 
-                form.reset();
+form.addEventListener('submit', async function(e) {
 
+    e.preventDefault();
+
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pesan = document.getElementById('pesan').value.trim();
+
+    const status = document.getElementById('status');
+    const submitBtn = form.querySelector('button');
+
+    status.textContent = 'Mengirim pesan...';
+    submitBtn.disabled = true;
+
+    const { error } = await supabase
+        .from('pesan')
+        .insert([
+            {
+                nama: nama,
+                email: email,
+                pesan: pesan
             }
+        ]);
 
-        });
+    if (error) {
 
-    </script>
+        status.textContent = 'Pesan gagal dikirim. Silakan coba lagi.';
+        console.error(error);
+
+    } else {
+
+        status.textContent = 'Pesan berhasil dikirim! Terima kasih.';
+
+        form.reset();
+
+    }
+
+    submitBtn.disabled = false;
+
+});
+
+</script>
 
 </body>
 </html>
